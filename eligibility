@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A6 Project - Eligibility Criteria in Java</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #333;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    section {
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    .team {
+      background: #e9ecef;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .team ul {
+      list-style: none;
+      padding: 0;
+    }
+    .team li {
+      margin: 5px 0;
+    }
+    .code-block {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>A6 Project</h1>
+    <h2>Eligibility Criteria in Java</h2>
+    <p><strong>Subject:</strong> Java</p>
+  </header>
+
+  <section>
+    <h2>Team Members</h2>
+    <div class="team">
+      <ul>
+        <li>1) Aalok Kumar (24TEC2CS002)</li>
+        <li>2) Aditya Sinha (24TEC2CS014)</li>
+        <li>3) Anuj Kumar Srivastva (24TEC2CS026)</li>
+        <li>4) Birbhadra Kumar Singh (24TEC2CS050)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Java Code: College Eligibility Checker</h2>
+    <div class="code-block">
+<pre>
+import java.util.*;
+
+public class CollegeEligibilityChecker {
+    static Scanner sc = new Scanner(System.in);
+
+    static String[][] colleges = {
+        {"IIT Delhi", "B.Tech", "75"},
+        {"Delhi University", "B.Sc", "60"},
+        {"Mumbai University", "B.Com", "55"},
+        {"Anna University", "BCA", "50"},
+        {"Banaras Hindu University", "BA", "45"}
+    };
+
+    public static void main(String[] args) {
+        int choice;
+        do {
+            System.out.println("\n===== College Eligibility Checker =====");
+            System.out.println("1. View College Criteria");
+            System.out.println("2. Check Eligibility");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1: viewColleges(); break;
+                case 2: checkEligibility(); break;
+                case 3: System.out.println("Thank you! Exiting..."); break;
+                default: System.out.println("Invalid choice! Please try again.");
+            }
+        } while (choice != 3);
+    }
+
+    static void viewColleges() {
+        System.out.println("\n--- College Admission Criteria ---");
+        System.out.printf("%-25s %-15s %-10s\n", "College", "Course", "Cutoff (%)");
+        System.out.println("-----------------------------------------------------");
+        for (String[] college : colleges) {
+            System.out.printf("%-25s %-15s %-10s\n", college[0], college[1], college[2]);
+        }
+    }
+
+    static void checkEligibility() {
+        System.out.println("\n--- Check Your Eligibility ---");
+        System.out.print("Enter your name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter your marks percentage: ");
+        double marks = sc.nextDouble();
+        sc.nextLine();
+
+        System.out.print("Enter course name (e.g., B.Tech, B.Sc, B.Com): ");
+        String course = sc.nextLine();
+
+        boolean found = false;
+        for (String[] college : colleges) {
+            if (college[1].equalsIgnoreCase(course)) {
+                found = true;
+                double cutoff = Double.parseDouble(college[2]);
+                if (marks >= cutoff) {
+                    System.out.println("\n✅ " + name + ", you are eligible for admission in " + college[0] + " (" + course + ")");
+                } else {
+                    System.out.println("\n❌ " + name + ", you are not eligible for " + college[0] + " (" + course + ")");
+                    System.out.println("Minimum required: " + cutoff + "%");
+                }
+            }
+        }
+        if (!found) {
+            System.out.println("\n⚠️ Course not found! Please check the available courses in option 1.");
+        }
+    }
+}
+</pre>
+    </div>
+  </section>
+</body>
+</html>
